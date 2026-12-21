@@ -4,6 +4,8 @@ A cosy, addictive one-tap game. You play as a little slime that boings from wall
 
 ![Sundown Flip](covers/cover-landscape-1920x1080.png)
 
+**▶ Play it: [aaditmuk.com/sundown-flip](https://aaditmuk.com/sundown-flip/)**
+
 ## Game modes
 
 - **Levels:** 40 hand-made levels across 4 worlds (Golden Hills, Red Clouds, Twilight, Starfall), from Easy to Insane. Beat each level to unlock the next.
