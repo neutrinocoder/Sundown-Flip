@@ -1,0 +1,16 @@
+{
+	"appId": "com.sundownflip.game",
+	"appName": "Sundown Flip",
+	"webDir": "www",
+	"backgroundColor": "#1a0509",
+	"android": {
+		"backgroundColor": "#1a0509"
+	},
+	"plugins": {
+		"SystemBars": {
+			"insetsHandling": "native",
+			"initialViewportFitValueHint": "cover",
+			"style": "DARK"
+		}
+	}
+}

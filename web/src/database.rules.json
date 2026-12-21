@@ -1,0 +1,42 @@
+{
+  "rules": {
+    "lobby": {
+      "$diff": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".validate": "!newData.exists() || (newData.child('uid').val() === auth.uid && newData.child('room').isString() && newData.child('ts').isNumber())"
+      }
+    },
+    "rooms": {
+      "$room": {
+        ".read": "auth != null",
+        ".write": "auth != null && data.child('ctl/host/uid').val() === auth.uid",
+        "ctl": {
+          ".write": "auth != null && (!data.exists() || data.child('host/uid').val() === auth.uid)",
+          "guest": {
+            ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)",
+            ".validate": "!newData.exists() || newData.child('uid').val() === auth.uid"
+          },
+          "again": {
+            "$uid": {
+              ".write": "auth != null && $uid === auth.uid"
+            }
+          }
+        },
+        "st": {
+          "$uid": {
+            ".write": "auth != null && $uid === auth.uid"
+          }
+        }
+      }
+    },
+    "scores": {
+      ".read": true,
+      ".indexOn": ["b"],
+      "$uid": {
+        ".write": "auth != null && $uid === auth.uid",
+        ".validate": "newData.hasChildren(['n', 'b']) && newData.child('b').isNumber() && newData.child('b').val() >= 0 && newData.child('b').val() <= 100000 && newData.child('n').isString() && newData.child('n').val().length <= 30"
+      }
+    }
+  }
+}
